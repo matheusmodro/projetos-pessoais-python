@@ -1,0 +1,15 @@
+#verifica status
+    efeitos_ativos = []
+    for efeito in jogador1['efeitos']:
+        if efeito['efeito'] == 'vida' :
+            jogador1['vida'] -= efeito['bonus']
+            print('Efeito continua')
+        if efeito['efeito'] == "ca":
+            print ( 'Efeito continua' )
+
+        efeito["duracao"] -= 1
+        if efeito["duracao"] > 0:
+            efeitos_ativos.append(efeito)
+        else:
+            print('Efeito acabou')
+        jogador1['efeitos'] = efeitos_ativos

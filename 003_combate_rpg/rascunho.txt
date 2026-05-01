@@ -1,0 +1,25 @@
+# enquanto combate == ativo
+    # ordem_de_acao = ordenar_jogadores_por_percepcao()
+
+    # para cada jogador em ordem_de_acao
+        # aplicar efeitos de status (dano de veneno, stun, etc.)
+        # se PV do jogador <= 0, pular ação (já caiu)
+
+        # se jogador não está incapacitado
+            # jogador escolhe ação (ataque, magia, aplicar status)
+            # calcular dano
+            # aplicar no alvo
+            # se ação tiver status, adicionar ao alvo:
+                #alvo.status[nome_status] = duracao
+
+    # fim do turno
+    # atualizar todos os status dos jogadores
+        # para cada status em jogador
+            # reduzir duração em 1
+            # se duração == 0 → remover status
+
+    # verificar se algum jogador está com PV <= 0
+        # se sim, combate = falso
+
+# fim do combate
+# imprimir relatório de combate (quem venceu, turnos, status aplicados, etc.)

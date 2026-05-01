@@ -1,0 +1,18 @@
+#controle de status
+    efeitos_ativos = []
+    for efeito in efeitos_jogador2:
+        if efeito['efeito'] == 'dano':
+            print(f'{jogador2['nome']} está sob efeito de {magia['nome']} e perdeu {magia['bonus']} de vida...')
+        elif efeito['efeito'] == 'ca':
+            print ( f'{jogador1['nome']} está sob efeito de {magia['nome']} e aumentou {magia['bonus']} de CA...' )
+        duracao = magia["duracao"]
+
+        efeito["duracao"] -= 1
+        if duracao > 0:
+            jogador2['vida'] -= magia["bonus"]
+            efeitos_ativos.append(efeito)
+        else:
+            print(f'O efeito{efeito['nome']} no jogador {jogador2['nome']} acabou')
+
+    efeitos_jogador2 = efeitos_ativos
+    sleep(5)

@@ -1,0 +1,8 @@
+#atualizar status
+    if missao:
+        if sts == 's':
+                missao['status'] =  'Concluida'
+                print(f'Missão {select} foi atualizada para: Concluida!')
+        else:
+                missao['status'] = 'Andamento'
+                print ( f'Missão {select} foi atualizada para: Andamento...' )

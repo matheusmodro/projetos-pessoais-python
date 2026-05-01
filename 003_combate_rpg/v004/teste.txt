@@ -1,0 +1,22 @@
+mecanica do turno
+jogador escolhe ação
+se ação in ação_realizada and in debuff_list and buff_list :
+    jogador escolhe outra ação
+    senao:
+    Jogador faz ação
+        se ação = buff
+            jogador recebe buff
+            efeitos.append(copy(ação))
+        se ação = dano
+            inimigo recebe dano
+            efeitos.append(copy(ação))
+        se ação = controle
+            inimigo não joga
+            jogador ataca
+
+    ação_realizada = ação
+
+    para efeito in efeitos
+        efeito[duracao] -= 1
+        se efeito[duracao] > ZERO:
+                inimigo toma dano

@@ -1,0 +1,46 @@
+Simulador de ecossistema v0.1 (modo pacifico)
+pontos importantes. ->      ser_vivo com propriedades ex: energia, energia_max, idade, idade_max, geração(gen)
+                            Todos os seres_vivos tem custo para existir
+                                ex: custo fixo por ciclo (-5)
+                            Busca por recurso (energia)
+                                recursos limitados por dia,
+                                os seres coletam energia de forma aleatoria
+
+                            Idade_ok para reproduzir (18)
+                                energia para reproduzir >= 30 (ambos devem ter o mesmo valor de energia se energia não bater, não reproduz)
+                                Metodo para reprodução -> energia do ser_vivo_01 == energia do ser_vivo_02 = criar novo ser_vivo
+                                Metodo para determinar a geração do novo ser vivo, a menor geração dos dois seres + 1
+                                Filhos herdam, atributos dos pais de forma aleatoria -> vida_max, energia_max,
+                                e nascem com a soma das energias dos pais divido por 2 (somente valor copiado, os pais não perdem energia)
+                                - 15% de energia para reproduzir
+
+                            Morte_natural, se a energia <= 0 ou idade == idade_max
+                                Energia do ser que morreu, fica disponivel para coleta
+                                Quando morre por idade, ainda devolve energia pro ambiente
+                                #para ser implementado em proximas versões (morte por disputa)
+
+                            ser_vivo = {nome = randint(será somente um ID) , energia = 50, energia_max = randint 0, 150/
+                                        idade = 1, idade_max = randint 0/150, gen = 1
+                            }
+
+
+Objetivo ->                 Gerar relatório, com dias de existencia, seres_vivos, quantidade de mortos,
+                            energia disponivel x energia consumida ,
+                            quantas gerações foram passadas (maior valor de gen) e quantos ciclos de reprodução aconteceram durante os dias
+
+
+Topicos de apoio ->         Ciclo de vida, todos os seres perdem energia; sobreviventes buscam recursos; se condições de reproduzir = reproduzem;
+                            seres com condições de morte morrem e liberam energia para o ambiente (depois de alguns ciclos, a definir)
+                            idade de todos aumenta + 1
+
+                            todos agem no mesmo tempo (tick) para evitar 'resultados falsos'
+                                se o estoque do dia acabar antes de todos agirem, quem não conseguiu fica sem
+
+                            Pares compativeis de forma randomizável ()
+                            Não ha limite para nascimento no mesmo dia (mas somente monogamia, se A reproduzir com B, não pode reproduzir com C, no mesmo dia)
+                            O ser retira energia do estoque (de forma aleatoria, adicionar range de coleta para cada ser ex: coleta_max(de 1 a 10))
+
+                            Relátorio com log de informações finais somente e adicionar quantos eventos de reprodução foram bem-sucedidos
+                            e guardar dados por dia para analise.
+
+
